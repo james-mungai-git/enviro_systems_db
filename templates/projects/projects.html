@@ -1,0 +1,89 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+   
+    <title>Rockside Ventures</title>
+</head>
+<body>    
+    <div class="header-wrapper">
+
+        <div class="header-logo">
+            xxxxxx
+        </div>
+
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon">
+                        <a href="tel=+254723522722">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        
+                    </div>
+                    <a href="tel=+254723522722">0723522722</a>
+
+                </div>
+
+                <div class="header-email">
+                    <div class="header-icon">
+                        <a href="mailto:murigi750@gmail.com">
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                        
+                    </div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+
+                </div>
+            </div>
+
+            <div class="links-wrapper">
+                    <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                    <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                    <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                    <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+                    <div class="nav-link dropdown">
+                        <span class="dropdown-trigger">
+                            Projects 
+                            <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                        </span>
+                        <div class="dropdown-menu">
+                            <a href="{% url 'projects' %}">All Projects</a>
+                            <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                            <a href="{% url 'my_projects' %}">My Projects</a>
+                            <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                        </div>
+                </div>
+                    <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                    <div class="nav-link" id="auth-nav"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+                </div>
+
+            </div>
+
+                    
+
+                </div>
+
+    <div class="middle-section">
+        <h2>statement</h2>
+        <h2>target clients</h2>
+        <h2>service overview</h2>
+        <h2>trust signals</h2>
+        <h2>call to action</h2>
+
+    </div>
+
+    <div class="footer">
+
+    </div>
+   
+
+
+    <script src="{% static 'css/home-static/common.js' %}"></script>
+   
+</body>
+</html>

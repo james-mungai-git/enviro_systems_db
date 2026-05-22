@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/project-static/project.css' %}">
+    <title>enviro systems company limited | submit project</title>
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <div class="header-logo">enviro systems company limited</div>
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon"><a href="tel:+254723522722"><i class="fa-solid fa-phone"></i></a></div>
+                    <a href="tel:+254723522722">0723522722</a>
+                </div>
+                <div class="header-email">
+                    <div class="header-icon"><a href="mailto:murigi750@gmail.com"><i class="fa-regular fa-envelope"></i></a></div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+                </div>
+            </div>
+             <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+               <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects 
+                        <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+               </div>
+                <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="middle-section">
+        <h2>My Projects</h2>
+
+        {% for project in projects %}
+            <div class="project-card">
+                <h3>{{ project.name }}</h3>
+                <p><strong>Location:</strong> {{ project.location }}</p>
+                <p><strong>Description:</strong> {{ project.description }}</p>
+                <p><strong>Submitted:</strong> {{ project.created_at|date:"d M Y" }}</p>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status {{ project.status }}">
+                        {{ project.get_status_display }}
+                    </span>
+                </p>
+                {% if project.project_brief %}
+                    <p><a href="{{ project.project_brief.url }}" target="_blank" class="btn">View Project Brief</a></p>
+                {% endif %}
+                {% if project.additional_documents %}
+                    <p><a href="{{ project.additional_documents.url }}" target="_blank" class="btn secondary">View Additional Documents</a></p>
+                {% endif %}
+
+                <form method="POST" onsubmit="return confirm('Are you sure you want to delete this project?')">
+                    {% csrf_token %}
+                    <input type="hidden" name="project_id" value="{{ project.id }}">
+                    <input type="hidden" name="action" value="delete">
+                    <button type="submit" class="project-btn danger">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </form>
+
+
+            </div>  
+        {% empty %}
+            <p>You have not submitted any projects yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <div class="footer-links-wrapper">
+            <div class="nav-link"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-link"><a href="{% url 'about' %}">About</a></div>
+            <div class="nav-link"><a href="{% url 'services' %}">Services</a></div>
+            <div class="nav-link"><a href="{% url 'regulatory' %}">Regulatory & Compliance</a></div>
+            <div class="nav-link"><a href="{% url 'projects' %}">Projects</a></div>
+            <div class="nav-link"><a href="{% url 'contact' %}">Contact Us</a></div>
+        </div>
+        <div class="footer-content">
+            &copy; 2026 Enviro Systems Company Limited. All Rights Reserved.
+        </div>
+    </div>
+   <script src="{% static 'css/home-static/common.js' %}"></script>
+   <script src="{% static 'css/project-static/project.js' %}"></script>
+
+</body>
+</html>

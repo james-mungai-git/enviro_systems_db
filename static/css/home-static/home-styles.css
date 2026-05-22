@@ -1,0 +1,97 @@
+/* MIDDLE SECTION LAYOUT */
+.middle-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* SECTION BOX BASE */
+/* SECTION BOX BASE */
+.section-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 30px;
+    border-radius: 10px;
+    gap: 20px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transition: opacity 0.9s ease, box-shadow 0.3s ease, transform 0.6s ease;
+
+}
+
+/* visible state */
+.section-box.show {
+    opacity: 1;
+}
+
+/* hover effect */
+.section-box:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    transform: translateY(-6px);
+}
+.section-box:nth-child(odd) {
+    border-left: solid 3px #cea135;
+}
+
+/* even boxes → right border */
+.section-box:nth-child(even) {
+    flex-direction: row-reverse;
+    border-right: solid 3px #cea135;
+}
+/* alternate layout */
+.section-box:nth-child(even) {
+    flex-direction: row-reverse;
+}
+.section-box:nth-child(even) h2 {
+    text-align: right;
+}
+
+/* content spacing */
+.section-box h2 {
+    flex: 1;
+    margin-bottom: 10px;
+}
+
+.section-box p {
+    flex: 1;
+}
+
+/* CTA BUTTON STYLES */
+.section-box .cta-primary {
+    display: inline-block;
+    background-color: #cea135;
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    margin-top: 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.section-box .cta-primary:hover {
+    background-color: #1b5e2a;
+    transform: translateY(-6px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.section-box .cta-primary:active {
+    transform: translateY(0);
+}
+/* MOBILE */
+@media (max-width: 768px) {
+    .section-box {
+        flex-direction: column !important;
+        text-align: center;
+    }
+}

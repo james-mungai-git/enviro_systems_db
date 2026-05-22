@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile-static/profile-styles.css' %}">
+
+    <title>enviro systems company limited | {{ user.get_full_name }} profile</title>
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <div class="header-logo">enviro systems company limited</div>
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon">
+                        <a href="tel:+254723522722"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                    <a href="tel:+254723522722">0723522722</a>
+                </div>
+                <div class="header-email">
+                    <div class="header-icon">
+                        <a href="mailto:murigi750@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+                    </div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+                </div>
+            </div>
+            <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}">Regulatory & Compliance</a></div>
+                <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+                </div>
+                <div class="nav-link"><a href="{% url 'contact' %}">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav">
+                    <a href="{% url 'register' %}" id="auth-link">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="middle_section">
+        <div class="profile-page">
+
+            <h1 class="profile-page-title">My Profile</h1>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="profile-alert profile-alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- MY PROFILE ROW -->
+            <div class="profile-row" onclick="toggleSection('section-profile')">
+                <div class="profile-row-left"><strong>My Profile</strong></div>
+                <div class="profile-row-right">
+                    Name: {{ user.get_full_name|default:user.username }}
+                    &nbsp;|&nbsp;
+                    Email: {{ user.email }}
+                </div>
+                <i class="fa-solid fa-chevron-down profile-row-chevron" id="chevron-section-profile"></i>
+            </div>
+            <div class="profile-section-body" id="section-profile">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="profile-form-grid">
+                        <div class="profile-form-group">
+                            <label>First Name</label>
+                            {{ user_form.first_name }}
+                            {% if user_form.first_name.errors %}
+                                <span class="profile-form-error">{{ user_form.first_name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="profile-form-group">
+                            <label>Last Name</label>
+                            {{ user_form.last_name }}
+                            {% if user_form.last_name.errors %}
+                                <span class="profile-form-error">{{ user_form.last_name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="profile-form-group profile-form-full">
+                            <label>Email Address</label>
+                            {{ user_form.email }}
+                            {% if user_form.email.errors %}
+                                <span class="profile-form-error">{{ user_form.email.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="profile-form-group profile-form-full">
+                            <label class="profile-checkbox-label">
+                                {{ profile_form.subscribed_to_alerts }}
+                                Subscribe to email alerts
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="profile-btn-save">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+            <div class="profile-divider"></div>
+
+            <!-- MY PROJECTS ROW -->
+            {% with pending=projects|length %}
+            <div class="profile-row" onclick="toggleSection('section-projects')">
+                <div class="profile-row-left"><strong>My Projects</strong></div>
+                <div class="profile-row-right">
+                    Submitted: {{ projects.count }}
+                    &nbsp;|&nbsp;
+                    Pending: {{ projects|dictsort:"status"|length }}
+                </div>
+                <i class="fa-solid fa-chevron-down profile-row-chevron" id="chevron-section-projects"></i>
+            </div>
+            <div class="profile-section-body" id="section-projects">
+                {% if projects %}
+                    {% for project in projects %}
+                        <div class="profile-project-card">
+                            <div class="profile-project-header">
+                                <span class="profile-project-name">{{ project.name }}</span>
+                                <span class="profile-project-status profile-status-{{ project.status }}">
+                                    {{ project.get_status_display }}
+                                </span>
+                            </div>
+                            <div class="profile-project-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> {{ project.location }}</span>
+                                <span><i class="fa-regular fa-calendar"></i> {{ project.created_at|date:"M d, Y" }}</span>
+                            </div>
+                            <p class="profile-project-description">{{ project.description|truncatewords:20 }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="profile-empty">
+                        <p>You haven't submitted any projects yet.</p>
+                        <a href="{% url 'submit_project' %}" class="profile-btn-save">Submit a Project</a>
+                    </div>
+                {% endif %}
+            </div>
+            {% endwith %}
+            <div class="profile-divider"></div>
+
+            <!-- LOGOUT ROW -->
+            <a href="{% url 'logout' %}" class="profile-row profile-row-logout" aria-errormessage="are you sure you want to logout">
+                <div class="profile-row-left"><strong>Logout</strong></div>
+            </a>
+            <div class="profile-divider"></div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links-wrapper">
+            <div class="nav-link"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-link"><a href="{% url 'about' %}">About</a></div>
+            <div class="nav-link"><a href="{% url 'services' %}">Services</a></div>
+            <div class="nav-link"><a href="{% url 'regulatory' %}">Regulatory & Compliance</a></div>
+            <div class="nav-link"><a href="{% url 'projects' %}">Projects</a></div>
+            <div class="nav-link"><a href="{% url 'contact' %}">Contact Us</a></div>
+            <div class="nav-link"><a href="{% url 'register' %}" id="auth-link">Sign Up</a></div>
+        </div>
+        <div class="footer-content">
+            &copy; 2026 enviro systems company limited. All Rights Reserved.
+        </div>
+    </div>
+
+    <script src="{% static 'css/profile-static/profile.js' %}"></script>
+</body>
+</html>

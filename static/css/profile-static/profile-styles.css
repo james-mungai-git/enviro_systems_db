@@ -1,0 +1,163 @@
+.profile-page {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: #f4f4f8;
+}
+.profile-page-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #cea135;
+    padding: 1rem 0;
+}
+.profile-alert {
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.profile-alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.profile-alert-error   { background: #fdecea; color: #c0392b; border: 1px solid #f5c6cb; }
+
+/* Row */
+.profile-row {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem 0.5rem;
+    cursor: pointer;
+    background: #f4f4f8;
+    text-decoration: none;
+    color: inherit;
+    background-size: 100% 0%;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-image: linear-gradient(to top, #f5edda, #f5edda);
+    transition: background-size 0.4s ease;
+}
+.profile-row:hover { background-size: 100% 100%;}
+.profile-row-left  { flex: 1; font-size: 0.95rem; }
+.profile-row-right { font-size: 0.88rem; color: #555; margin-right: 1rem; }
+.profile-row-chevron {
+    font-size: 0.75rem;
+    color: #888;
+    transition: transform 0.25s;
+}
+.profile-row-chevron.open { transform: rotate(180deg); }
+.profile-row-logout { color: #c0392b; 
+                      background-size: 100% 0%;
+                      background-position: bottom;
+                        background-repeat: no-repeat;
+                        background-image: linear-gradient(to top, #edceca, #edceca);
+                        transition: background-size 0.4s ease;}
+.profile-row-logout:hover { background-size: 100% 100%;  }
+
+/* Divider */
+.profile-divider {
+    border: none;
+    border-top: 2px solid #cea135;
+}
+
+/* Expandable body */
+.profile-section-body {
+    display: none;
+    padding: 1.2rem 0.5rem 1.5rem;
+    background: #fff;
+    border-left: 3px solid #cea135;
+    padding-left: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+.profile-section-body.open { display: block; }
+
+/* Form */
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.profile-form-full { grid-column: 1 / -1; }
+.profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.profile-form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #444;
+}
+.profile-form-group .form-input {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+.profile-form-group .form-input:focus {
+    outline: none;
+    border-color: #cea135;
+}
+.profile-form-error { color: #c0392b; font-size: 0.8rem; }
+.profile-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.profile-btn-save {
+    margin-top: 1rem;
+    background: #cea135;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.profile-btn-save:hover { background: #b8902e; }
+
+/* Project cards */
+.profile-project-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.8rem;
+    background: #fafafa;
+}
+.profile-project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+.profile-project-name  { font-weight: 700; color: #cea135; }
+.profile-project-status {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+.profile-status-pending   { background: #fff3e0; color: #e65100; }
+.profile-status-ongoing   { background: #fdf6e3; color: #cea135; }
+.profile-status-completed { background: #e8f5e9; color: #2e7d32; }
+.profile-project-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 0.4rem;
+}
+.profile-project-description { font-size: 0.86rem; color: #555; margin: 0; }
+.profile-empty { padding: 1rem 0; color: #888; font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+    .profile-form-grid { grid-template-columns: 1fr; }
+    .profile-form-full { grid-column: 1; }
+    .profile-row-right { display: none; }
+}

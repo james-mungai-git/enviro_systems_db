@@ -1,0 +1,208 @@
+.middle-section {
+    margin: 0 auto;
+    padding: 60px 20px;
+    max-width: 900px;
+}
+
+.middle-section h2 {
+    font-size: 2rem;
+    color: #1e4a2f;
+    margin-bottom: 10px;
+}
+
+/* --- PROJECT CARD --- */
+.project-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 3px solid #cea135;
+    transition: box-shadow 0.3s ease, transform 0.4s ease;
+}
+
+.project-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-6px);
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    color: #1e4a2f;
+    margin: 0 0 12px 0;
+}
+
+.project-card p {
+    color: #555;
+    font-size: 0.95rem;
+    margin: 6px 0;
+}
+
+.project-card p strong {
+    color: #333;
+}
+
+/* --- STATUS BADGE --- */
+.status {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 10px;
+    text-transform: capitalize;
+}
+
+.status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+}
+
+.status.ongoing {
+    background-color: #cce5ff;
+    color: #004085;
+    border: 1px solid #004085;
+}
+
+.status.completed {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #28a745;
+}
+
+/* --- PROJECT BUTTONS --- */
+.project-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 8px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+    background-color: #2e7d32;
+    color: white !important;
+    border: 2px solid #2e7d32;
+}
+
+.project-btn:hover {
+    background-color: transparent;
+    color: #2e7d32 !important;
+}
+
+.project-btn.secondary {
+    background-color: transparent;
+    color: #2e7d32 !important;
+    border: 2px solid #2e7d32;
+}
+
+.project-btn.secondary:hover {
+    background-color: #2e7d32;
+    color: white !important;
+}
+
+/* --- EMPTY STATE --- */
+.empty-state {
+    text-align: center;
+    color: #888;
+    font-size: 1.1rem;
+    margin-top: 60px;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --- FILTER LINKS --- */
+.filter-links {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-links a {
+    padding: 8px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1e4a2f;
+    background: white;
+    border: 2px solid #2e7d32;
+    transition: all 0.2s ease;
+}
+
+.filter-links a:hover,
+.filter-links a.active {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* --- STATUS UPDATE FORM (admin) --- */
+.status-update {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.status-update label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.status-update select {
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* --- BTN --- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #cea135;
+    text-decoration: none;
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 0.5rem;
+}
+
+.btn:hover {
+    background-color: #b8902e;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: #cea135;
+    border: 2px solid #cea135;
+}
+
+.btn.secondary:hover {
+    background-color: #cea135;
+    color: white;
+}
+
+.doc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #1e4a2f;  /* make sure this is set */
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+}

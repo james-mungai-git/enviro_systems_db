@@ -1,0 +1,242 @@
+/* contact-styles.css - Simple Format */
+
+/* CONTACT PAGE MIDDLE SECTION */
+.middle-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+}
+
+/* Page Headings */
+.middle-section h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e462a;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.middle-section h2:first-of-type {
+    margin-top: 0;
+}
+
+.middle-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: #c67b2e;
+    border-radius: 3px;
+}
+
+/* Intro Paragraph */
+.middle-section > p {
+    color: #4a5b55;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 700px;
+}
+
+/* CONTACT INFO BLOCKS */
+.middle-section p:has(a[href^="mailto"]),
+.middle-section p:has(a[href^="tel"]) {
+    background: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid #e6ede8;
+    display: inline-block;
+    width: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.middle-section a {
+    color: #2b5e3b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.middle-section a:hover {
+    color: #c67b2e;
+}
+
+/* CONTACT FORM */
+form {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin: 1.5rem 0 2rem 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e6ede8;
+}
+
+form div {
+    margin-bottom: 1.25rem;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1f2e2a;
+    margin-bottom: 0.5rem;
+}
+
+form label::after {
+    content: ':';
+    color: #c67b2e;
+    margin-left: 0.25rem;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+    border: 1.5px solid #e6ede8;
+    border-radius: 0.5rem;
+    background: #fbfaf8;
+    color: #1f2e2a;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #2b5e3b;
+    box-shadow: 0 0 0 3px rgba(43, 94, 59, 0.1);
+    background: white;
+}
+
+form input:hover,
+form textarea:hover {
+    border-color: #cea135;
+}
+
+form button {
+    background: #2b5e3b;
+    color: white;
+    border: none;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 2rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+form button:hover {
+    background: #cea135;
+}
+
+/* MAP SECTION */
+#map {
+    background: linear-gradient(135deg, #e8f0ec 0%, #dce8e0 100%);
+    border-radius: 1rem;
+    height: 350px;
+    width: 100%;
+    margin: 1.5rem 0 2rem 0;
+    border: 1px solid #e6ede8;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+#map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* CONTACT GRID (optional layout) */
+.contact-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.contact-form-side {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* INFO CARDS */
+.contact-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid #e6ede8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.contact-card i {
+    font-size: 2rem;
+    color: #c67b2e;
+    margin-bottom: 1rem;
+}
+
+.contact-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e462a;
+    margin-bottom: 0.5rem;
+}
+
+.contact-card p,
+.contact-card a {
+    font-size: 0.9rem;
+    color: #4a5b55;
+    text-decoration: none;
+}
+
+.contact-card a:hover {
+    color: #c67b2e;
+}
+
+/* FORM VALIDATION */
+form input.error,
+form textarea.error {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+form input.success,
+form textarea.success {
+    border-color: #16a34a;
+}
+
+/* SUCCESS MESSAGE */
+.form-success {
+    background: #16a34a;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}

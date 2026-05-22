@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+  <link rel="stylesheet" href="{% static 'css/registration-static/registration_styles.css' %}">
+  <title>enviro systems company limited | login</title>
+</head>
+
+<body>    
+  <!-- HEADER -->
+  <div class="header-wrapper">
+    
+        <div class="header-logo">
+            enviro systems company limited
+        </div>
+
+    <div class="header-columns">
+      <!-- CONTACT -->
+      <div class="header-contact">
+        <div class="header-phone-number">
+          <div class="header-icon">
+            <a href="tel:+254723522722"><i class="fa-solid fa-phone"></i></a>
+          </div>
+          <a href="tel:+254723522722">0723522722</a>
+        </div>
+        <div class="header-email">
+          <div class="header-icon">
+            <a href="mailto:murigi750@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+          </div>
+          <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+       <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+                <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects 
+                        <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+               </div>
+                <div class="nav-link"><a href="{% url 'partners' %}" title="Meet our partners">Partners</a></div>
+                <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                <div class="nav-link"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+        </div>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="login-container">
+    <h2>Login to Your Account</h2>
+
+    <form id="login-form">
+      {% csrf_token %}
+      <div>
+        <label for="username">Username or Email:</label>
+        <input type="text" id="username" required>
+      </div>
+
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div id="message" style="margin-top: 10px; display: none;"></div>
+
+    <div class="register-link">
+      Don't have an account? <a href="{% url 'register' %}">Register here</a>
+    </div>
+    
+    <div class="forgot-password-link">
+      <a href="/auth/users/reset_password/">Forgot Password?</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+    <div class="footer">
+
+        <div class="footer-links-wrapper">
+
+            
+            <div class="nav-link">
+                <a href="{% url 'home' %}" class="active">Home</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'about' %}">About</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'services' %}">Services</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'regulatory' %}">Regulatory & Compliance</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'projects' %}">Projects</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'partners' %}">Partners</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'contact' %}">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-content">
+            &copy; 2026 enviro systems company limited. All Rights Reserved.
+        </div>
+
+    </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="{% static 'css/registration-static/login.js' %}"></script>
+  <script src="{% static 'css/home-static/common.js' %}"></script>
+
+</body>
+</html>

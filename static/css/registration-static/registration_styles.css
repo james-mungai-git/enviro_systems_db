@@ -1,0 +1,240 @@
+/* Container Centering */
+.registration-container {
+    max-width: 420px;
+    margin: 60px auto; /* centers horizontally */
+    padding: 25px 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    font-family: "Times New Roman", serif;
+}
+
+/* Title */
+.registration-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2b5e3b;
+}
+
+/* Form Groups */
+.registration-container form div {
+    margin-bottom: 15px;
+}
+
+/* Labels */
+.registration-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+/* Inputs */
+.registration-container input[type="text"],
+.registration-container input[type="email"],
+.registration-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Input Focus */
+.registration-container input:focus {
+    border-color: #cea135;
+    box-shadow: 0 0 5px rgba(206, 161, 53, 0.4);
+}
+
+/* Password Hint */
+.password-hint small {
+    color: #666;
+    font-size: 12px;
+}
+
+/* Checkbox */
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.terms-checkbox input {
+    cursor: pointer;
+}
+
+.terms-checkbox a {
+    color: #2b5e3b;
+    text-decoration: none;
+}
+
+.terms-checkbox a:hover {
+    color: #cea135;
+}
+
+/* Button */
+.registration-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #2b5e3b;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Button Hover */
+.registration-container button:hover {
+    transform: translateY(-5px);
+    background-color: #cea135;
+    color: #000;
+}
+
+/* Login Link */
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #2b5e3b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    color: #cea135;
+}
+
+/* Message Box */
+#message {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Success */
+#message.success {
+    background-color: #e6f4ea;
+    color: #2b5e3b;
+}
+
+/* Error */
+#message.error {
+    background-color: #fdecea;
+    color: #a94442;
+}
+
+
+/* LOGIN PAGE STYLES */
+/* Container */
+.login-container {
+    max-width: 380px;
+    margin: 80px auto; /* centers horizontally */
+    padding: 25px 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    font-family: "Times New Roman", serif;
+}
+
+/* Title */
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2b5e3b;
+}
+
+/* Form spacing */
+.login-container form div {
+    margin-bottom: 15px;
+}
+
+/* Labels */
+.login-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+/* Inputs */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Focus effect */
+.login-container input:focus {
+    border-color: #cea135;
+    box-shadow: 0 0 5px rgba(206, 161, 53, 0.4);
+}
+
+/* Button */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #2b5e3b;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Button hover */
+.login-container button:hover {
+    transform: translateY(-5px);
+    background-color: #cea135;
+    color: #000;
+}
+
+/* Message */
+#message {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Success */
+#message.success {
+    background-color: #e6f4ea;
+    color: #2b5e3b;
+}
+
+/* Error */
+#message.error {
+    background-color: #fdecea;
+    color: #a94442;
+}
+
+/* Links */
+.register-link,
+.forgot-password-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Links styling */
+.register-link a,
+.forgot-password-link a {
+    color: #2b5e3b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Hover for links */
+.register-link a:hover,
+.forgot-password-link a:hover {
+    color: #cea135;
+}

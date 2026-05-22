@@ -1,0 +1,230 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about-static/about-styles.css' %}">
+    <title>enviro systems company limited | about </title>
+</head>
+<body>    
+    <div class="header-wrapper">
+
+        <div class="header-logo">
+            enviro systems company limited
+        </div>
+
+
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon">
+                        <a href="tel=+254723522722">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                        
+                    </div>
+                    <a href="tel:+254723522722">0723522722</a>
+
+                </div>
+
+                <div class="header-email">
+                    <div class="header-icon">
+                        <a href="mailto:murigi750@gmail.com">
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                        
+                    </div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+
+                </div>
+            </div>
+
+
+              <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+              <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects 
+                        <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+               </div>
+                <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+            </div>
+        </div>
+
+        
+
+    </div>
+
+    <div class="middle-section">
+    <!-- Statement Section -->
+    <div class="statement-section">
+        <h2>Our Statement</h2>
+        <p>At Rockside Ventures, we provide expert Environmental Impact Assessment (EIA) services that bridge the gap between development projects and environmental sustainability. With over a decade of experience, we help businesses navigate complex environmental regulations while ensuring responsible project execution.</p>
+    </div>
+
+    <!-- Target Clients Section -->
+    <div class="target-clients-section">
+        <h2>Who We Serve</h2>
+        <div class="clients-grid">
+            <div class="client-card">
+                <h3>Mining Companies</h3>
+                <p>Full-scale EIAs for exploration and extraction projects</p>
+            </div>
+            <div class="client-card">
+                <h3>Infrastructure Developers</h3>
+                <p>Roads, dams, railways, and urban development projects</p>
+            </div>
+            <div class="client-card">
+                <h3>Oil & Gas Firms</h3>
+                <p>Pipeline construction, drilling sites, and refinery expansions</p>
+            </div>
+            <div class="client-card">
+                <h3>Government Agencies</h3>
+                <p>Policy compliance, public projects, and regulatory support</p>
+            </div>
+            <div class="client-card">
+                <h3>Renewable Energy</h3>
+                <p>Solar farms, wind projects, and hydroelectric facilities</p>
+            </div>
+            <div class="client-card">
+                <h3>Manufacturing Plants</h3>
+                <p>Industrial facilities and factory environmental compliance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Overview Section -->
+    <div class="service-section">
+        <h2>Our EIA Services</h2>
+        <div class="services-list">
+            <div class="service-item">
+                <span class="service-icon">🔍</span>
+                <h3>Initial Environmental Examinations</h3>
+                <p>Preliminary assessments to identify potential environmental impacts early in your project planning</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">📊</span>
+                <h3>Comprehensive Impact Studies</h3>
+                <p>In-depth analysis of air, water, soil, biodiversity, and social impacts with mitigation strategies</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">📋</span>
+                <h3>Environmental Management Plans</h3>
+                <p>Custom EMPs outlining monitoring protocols, mitigation measures, and compliance requirements</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">⚖️</span>
+                <h3>Regulatory Compliance</h3>
+                <p>Guidance through NEMA, EMA, and international standards for seamless permit acquisition</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">👥</span>
+                <h3>Stakeholder Engagement</h3>
+                <p>Community consultations and public participation facilitation</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">📈</span>
+                <h3>Post-Approval Monitoring</h3>
+                <p>Ongoing environmental monitoring and audit support</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Signals Section -->
+    <div class="trust-section">
+        <h2>Why Choose Enviro Systems Company Limited</h2>
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="trust-number">15+</div>
+                <p>Years of Industry Experience</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">200+</div>
+                <p>Successful EIA Projects</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">100%</div>
+                <p>Regulatory Approval Rate</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-number">24/7</div>
+                <p>Client Support</p>
+            </div>
+        </div>
+        <div class="certifications">
+            <p> Registered with National Environment Management Authority (NEMA)</p>
+            <p> Certified Environmental Impact Assessment Experts</p>
+            <p> ISO 14001:2015 Environmental Management Certified</p>
+        </div>
+    </div>
+
+    <!-- Call to Action Section -->
+    <div class="cta-section">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Let's work together to ensure your project meets all environmental regulations while maintaining sustainability.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'contact' %}" class="cta-primary">Request a Consultation</a>
+            <a href="{%url 'services' %}" class="cta-secondary">View All Services</a>
+        </div>
+        <p class="contact-prompt">📞 Call us today: <strong><a href="tel:+254723522722">0723522722</a></strong> or 📧 email: <strong><a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a></strong></p>
+    </div>
+</div>
+
+    <div class="footer">
+
+        <div class="footer-links-wrapper">
+
+            <div class="nav-link">
+                <a href="{% url 'home' %}">Home</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'about' %}" class="active">About</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'services' %}">Services</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'regulatory' %}">Regulatory & Compliance</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'projects' %}">Projects</a>
+            </div>
+
+            
+
+            <div class="nav-link">
+                <a href="{% url 'contact' %}">Contact Us</a>
+            </div>
+
+        
+        </div>
+
+        <div class="footer-content">
+            &copy; 2026 Enviro Systems Company limited. All Rights Reserved.
+        </div>
+
+    </div>
+   
+   <script src="{% static 'css/about-static/about.js' %}"></script>
+   <script src="{% static 'css/home-static/common.js' %}"></script>
+
+</body>
+</html>

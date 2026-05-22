@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact-static/contact-styles.css' %}">
+    <title>enviro systems company limited | contact</title>
+</head>
+<body>    
+    <div class="header-wrapper">
+        
+        <div class="header-logo">
+            enviro systems company limited
+        </div>
+
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon">
+                        <a href="tel:+254723522722">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                    <a href="tel:+254723522722">0723522722</a>
+                </div>
+
+                <div class="header-email">
+                    <div class="header-icon">
+                        <a href="mailto:murigi750@gmail.com">
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                    </div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+                </div>
+            </div>
+
+             <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+               <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects 
+                        <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+               </div>
+                <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="middle-section">
+        <h2>Contact Us</h2>
+        <p>We provide expert Environmental Impact Assessments and consultancy for development projects. Reach out to discuss your project and compliance needs.</p>
+
+        <h2>Our Office</h2>
+        <p>Physical Address: 123 Greenway Road, Nairobi, Kenya</p>
+        <p>Email: <a href="mailto:info@rocksideventures.co.ke">info@rocksideventures.co.ke</a></p>
+        <p>Phone: <a href="tel:+254723522722">+254 723 522 722</a></p>
+
+        <h2>Send Us a Message</h2>
+        
+       <form method="POST" id="contact-form">
+            {% csrf_token %}
+
+            <div>
+                <label for="name">Full Name</label>
+                {{ form.full_name }}
+                {{ form.full_name.errors }}
+            </div>
+
+            <div>
+                <label for="email">Email Address</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div>
+                <label for="subject">Subject</label>
+                {{ form.subject }}
+                {{ form.subject.errors }}
+            </div>
+
+            <div>
+                <label for="message">Message</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+
+            <div>
+                <button type="submit">Send Message</button>
+            </div>
+        </form>
+
+        <h2>Office Location</h2>
+        <div id="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.758968886342!2d36.70153477352733!3d-1.3203549986671044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1b7adf4c4c7d%3A0x5d239ea583e33c7f!2sThe%20Hub%20Karen!5e0!3m2!1sen!2ske!4v1774770010504!5m2!1sen!2ske" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links-wrapper">
+            <div class="nav-link">
+                <a href="{% url 'home' %}" title="Go to Homepage">Home</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'about' %}" title="Learn about us">About</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'services' %}" title="View our services">Services</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'projects' %}" title="View our projects">Projects</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a>
+            </div>
+
+            <div class="nav-link">
+                <a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a>
+            </div>
+            
+        </div>
+        <div class="footer-content">
+            &copy; 2026 Enviro Systems Company limited. All Rights Reserved.
+        </div>
+    </div>
+
+    <script src="{% static 'css/contact-static/contact.js' %}"></script>
+    <script src="{% static 'css/home-static/common.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+/* :root {
+    --primary: #2b5e3b;
+    --primary-dark: #1e462a;
+    --primary-light: #eef5e9;
+    --secondary: #c67b2e;
+    --secondary-dark: #a5611f;
+    --secondary-light: #fef5e8;
+    --accent: #2c7a4a;
+    --text-primary: #1f2e2a;
+    --text-secondary: #4a5b55;
+    --text-muted: #7a8a84;
+    --bg-light: #fbfaf8;
+    --bg-card: #ffffff;
+    --border-light: #e6ede8;
+    --border-medium: #d4dfd8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.08);
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.middle-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+}
+
+/* Hero/Banner for Compliance Page */
+.compliance-hero {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    border: 1px solid var(--border-light);
+}
+
+.compliance-hero h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+}
+
+.compliance-hero p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Cards Row (Top two cards) */
+.cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Card styling - Professional, clean, with subtle depth */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid var(--border-light);
+    height: 100%;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary-light);
+}
+
+/* Decorative accent line for cards */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary), transparent);
+    border-radius: 3px;
+}
+
+.card h1,
+.card h2,
+.card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.card h1 {
+    font-size: 1.5rem;
+    border-left: 4px solid var(--secondary);
+    padding-left: 1rem;
+}
+
+.card h2 {
+    font-size: 1.35rem;
+    border-left: 4px solid var(--secondary);
+    padding-left: 1rem;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    border-left: 3px solid var(--secondary-light);
+    padding-left: 0.75rem;
+}
+
+.card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.card ul {
+    margin: 0.75rem 0 0.75rem 1.5rem;
+    color: var(--text-secondary);
+}
+
+.card li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.card ul ul {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Strong emphasis styling */
+.card strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Content Section */
+.content-section {
+    margin-top: 1rem;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 2rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--secondary);
+    border-radius: 4px;
+}
+
+/* Cards Grid for the guidelines section */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 2rem;
+}
+
+/* Special styling for compliance commitment card */
+.card:has(h2:contains("Our Compliance Commitment")) {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-light) 100%);
+    border-left: 3px solid var(--secondary);
+}
+
+.card:has(h2) h2 {
+    color: var(--primary-dark);
+    border-left: none;
+    padding-left: 0;
+}
+
+/* ===== FOOTER ===== */
+
+
+/* ===== EIA CONSULTANCY BADGES ===== */
+.expertise-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* NEMA Compliance Notice */
+.compliance-notice {
+    background: var(--secondary-light);
+    border-left: 4px solid var(--secondary);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.compliance-notice i {
+    color: var(--secondary);
+    margin-right: 0.5rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header-wrapper {
+        padding: 1rem;
+    }
+    
+    .header-columns {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .links-wrapper {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .middle-section {
+        padding: 1.5rem;
+    }
+    
+    .compliance-hero {
+        padding: 1.5rem;
+    }
+    
+    .compliance-hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .cards-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .card {
+        padding: 1.25rem;
+    }
+    
+    .card h1 {
+        font-size: 1.3rem;
+    }
+    
+    .card h2 {
+        font-size: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .footer-links-wrapper {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-contact {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .card ul {
+        margin-left: 1rem;
+    }
+    
+    .footer-links-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .compliance-hero p {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Print styles for compliance documentation */
+@media print {
+    .header-wrapper,
+    .footer,
+    .links-wrapper,
+    .header-contact,
+    .back-to-top,
+    .print-compliance-btn {
+        display: none;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    
+    .middle-section {
+        padding: 0;
+    }
+    
+    .compliance-hero {
+        background: none;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.5s ease forwards;
+} 

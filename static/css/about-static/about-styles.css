@@ -1,0 +1,234 @@
+.middle-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+
+}
+
+.middle-section h2 {
+    color: rgb(1, 42, 1);
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Statement Section */
+.statement-section {
+    margin-bottom: 60px;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.statement-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Target Clients Section */
+.target-clients-section {
+    margin-bottom: 60px;
+}
+
+.clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.client-card {
+    background: #f5f5f5;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s;
+    border-radius: 10px;
+    border-left: #cea135 3px solid;
+}
+
+.client-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.client-card h3 {
+    color: rgb(1, 42, 1);
+    margin-bottom: 10px;
+}
+
+/* Service Section */
+.service-section {
+    margin-bottom: 60px;
+}
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-item {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    border-radius: 10px;
+    border-left: #cea135 3px solid;
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.service-item h3 {
+    color: rgb(1, 42, 1);
+    margin-bottom: 10px;
+}
+
+/* Trust Section */
+.trust-section {
+    margin-bottom: 60px;
+    background: #f9f9f9;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.trust-item {
+    text-align: center;
+}
+
+.trust-number {
+    font-size: 42px;
+    font-weight: bold;
+    color: #cea135;
+    margin-bottom: 10px;
+}
+
+.certifications {
+    text-align: center;
+}
+.certifications p::before{
+    content: "✓";
+    color: #cea135;
+}
+
+.certifications p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    background: rgb(1, 42, 1);
+    color: white;
+    padding: 60px 40px;
+    border-radius: 10px;
+}
+
+.cta-section h2 {
+    color: white;
+}
+
+.cta-section p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+.cta-buttons a,
+.cta-buttons button {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.cta-buttons a:hover,
+.cta-buttons button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.cta-primary {
+    background: #cea135;
+    color: rgb(1, 42, 1);
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.cta-primary:hover {
+    background: #b58b2d;
+}
+
+.cta-secondary {
+    background: transparent;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 2px solid white;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.cta-secondary:hover {
+    background: white;
+    color: rgb(1, 42, 1);
+}
+
+.contact-prompt {
+    font-size: 16px;
+}
+.contact-prompt a{
+    color: aliceblue;
+    text-decoration: none;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .middle-section h2 {
+        font-size: 28px;
+    }
+    
+    .clients-grid,
+    .services-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .trust-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .cta-section {
+        padding: 40px 20px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+}

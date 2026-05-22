@@ -1,0 +1,246 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/compliance-static/compliance-styles.css' %}">
+    <title>enviro systems company limited | regulatory compliance</title>
+</head>
+<body>
+    <div class="header-wrapper">
+        <div class="header-logo">enviro systems company limited</div>
+        <div class="header-columns">
+            <div class="header-contact">
+                <div class="header-phone-number">
+                    <div class="header-icon">
+                        <a href="tel:+254723522722"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                    <a href="tel:+254723522722">0723522722</a>
+                </div>
+                <div class="header-email">
+                    <div class="header-icon">
+                        <a href="mailto:murigi750@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+                    </div>
+                    <a href="mailto:murigi750@gmail.com">murigi750@gmail.com</a>
+                </div>
+            </div>
+            <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}">Regulatory & Compliance</a></div>
+                <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+                </div>
+                <div class="nav-link"><a href="{% url 'contact' %}">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav">
+                    <a href="{% url 'register' %}">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="compliance-page">
+
+        <!-- Page Header -->
+        <div class="compliance-header">
+            <h1>Regulatory & Compliance</h1>
+            <p>Our services are conducted in strict accordance with Kenyan environmental legislation and international best practice frameworks.</p>
+        </div>
+
+        <!-- Accordion -->
+        <div class="compliance-accordion">
+
+            <!-- (a) Legal Frameworks -->
+            <div class="compliance-row" onclick="toggleAccordion('legal')">
+                <div class="compliance-row-left">
+                    <i class="fa-solid fa-scale-balanced compliance-row-icon"></i>
+                    <strong>(a) Legal Frameworks</strong>
+                </div>
+                <i class="fa-solid fa-chevron-down compliance-chevron" id="chevron-legal"></i>
+            </div>
+            <div class="compliance-body" id="legal">
+                <p>Our environmental assessment and advisory services are conducted in strict accordance with applicable Kenyan environmental legislation and regulatory requirements.</p>
+                <p>Key legal instruments include:</p>
+                <ul>
+                    <li><strong>Environmental Management and Coordination Act (EMCA), 1999 (as amended)</strong> – The principal legislation governing environmental management in Kenya.</li>
+                    <li><strong>National Environment Management Authority (NEMA) Regulations</strong> – NEMA is the statutory authority responsible for reviewing EIA reports, issuing licenses, and monitoring compliance.</li>
+                    <li><strong>Environmental (Impact Assessment and Audit) Regulations, 2003</strong> – Provides procedural requirements for:
+                        <ul>
+                            <li>Project screening and classification</li>
+                            <li>Scoping and Terms of Reference</li>
+                            <li>EIA study preparation and reporting</li>
+                            <li>Public participation</li>
+                            <li>Licensing and environmental audits</li>
+                        </ul>
+                    </li>
+                    <li><strong>Relevant Sectoral Legislation</strong>: Water Act, Physical and Land Use Planning Act, Public Health Act, Wildlife Conservation and Management Act</li>
+                </ul>
+            </div>
+            <div class="compliance-divider"></div>
+
+            <!-- (b) Compliance Process -->
+            <div class="compliance-row" onclick="toggleAccordion('process')">
+                <div class="compliance-row-left">
+                    <i class="fa-solid fa-list-check compliance-row-icon"></i>
+                    <strong>(b) Compliance Process</strong>
+                </div>
+                <i class="fa-solid fa-chevron-down compliance-chevron" id="chevron-process"></i>
+            </div>
+            <div class="compliance-body" id="process">
+                <p>We guide clients through the full Environmental Impact Assessment process in accordance with statutory requirements.</p>
+                <ul>
+                    <li><strong>Project Screening</strong> – Initial evaluation to determine whether a project requires an EIA.</li>
+                    <li><strong>Scoping</strong> – Identification of key environmental and social issues and development of Terms of Reference.</li>
+                    <li><strong>EIA Study</strong> – Baseline environmental conditions, impact identification, and mitigation measures.</li>
+                    <li><strong>Public Participation</strong> – Stakeholder engagement with communities, authorities, and interested parties.</li>
+                    <li><strong>Report Preparation and Submission</strong> – Compilation and submission of the EIA Study Report to NEMA.</li>
+                    <li><strong>Regulatory Review and Licensing</strong> – Liaison with NEMA; issuance of EIA License where approved.</li>
+                    <li><strong>Monitoring and Environmental Audits</strong> – Post-approval compliance monitoring and audits.</li>
+                </ul>
+                <p><strong>Note:</strong> Final approval and licensing decisions are made solely by the relevant regulatory authorities.</p>
+            </div>
+            <div class="compliance-divider"></div>
+
+            <!-- (c) Standard Guidelines -->
+            <div class="compliance-row" onclick="toggleAccordion('guidelines')">
+                <div class="compliance-row-left">
+                    <i class="fa-solid fa-book compliance-row-icon"></i>
+                    <strong>(c) Standard Guidelines</strong>
+                </div>
+                <i class="fa-solid fa-chevron-down compliance-chevron" id="chevron-guidelines"></i>
+            </div>
+            <div class="compliance-body" id="guidelines">
+                <div class="compliance-sub-grid">
+                    <div class="compliance-sub-card">
+                        <h3>1. National Legal Framework</h3>
+                        <ul>
+                            <li>Environmental Management and Coordination Act (EMCA), 1999</li>
+                            <li>Environmental (Impact Assessment and Audit) Regulations, 2003</li>
+                            <li>NEMA Guidelines</li>
+                            <li>Sector-specific legislation: Water Act, Physical and Land Use Planning Act, Public Health Act, Wildlife Conservation and Management Act</li>
+                        </ul>
+                    </div>
+                    <div class="compliance-sub-card">
+                        <h3>2. EIA Process Standards</h3>
+                        <ul>
+                            <li>Screening – Determine if EIA is required</li>
+                            <li>Scoping – Identify key environmental issues</li>
+                            <li>Baseline Studies – Collect environmental and socio-economic data</li>
+                            <li>Impact Assessment – Predict and evaluate impacts</li>
+                            <li>Mitigation Measures – Propose corrective actions</li>
+                            <li>Public Participation – Mandatory stakeholder engagement</li>
+                            <li>Submission to NEMA for Review and Licensing</li>
+                        </ul>
+                    </div>
+                    <div class="compliance-sub-card">
+                        <h3>3. International Standards</h3>
+                        <ul>
+                            <li><strong>IFC Performance Standards</strong> – Environmental & social risk management, biodiversity, community health</li>
+                            <li><strong>World Bank ESF</strong> – Stakeholder engagement, environmental risk classification, social safeguards</li>
+                            <li><strong>ISO Standards</strong> – ISO 14001 (EMS), ISO 14004 (EMS guidance), ISO 19011 (Environmental auditing)</li>
+                        </ul>
+                    </div>
+                    <div class="compliance-sub-card">
+                        <h3>4. Stakeholder Engagement</h3>
+                        <ul>
+                            <li>Early stakeholder identification</li>
+                            <li>Inclusive participation (local communities, authorities, NGOs)</li>
+                            <li>Documentation of concerns and responses</li>
+                            <li>Integration into project design</li>
+                        </ul>
+                    </div>
+                    <div class="compliance-sub-card">
+                        <h3>5. ESIA Principles</h3>
+                        <ul>
+                            <li>Sustainability – balancing environmental, social, economic factors</li>
+                            <li>Precautionary Principle – prevent harm before it occurs</li>
+                            <li>Polluter Pays Principle</li>
+                            <li>Intergenerational Equity</li>
+                            <li>Transparency and Accountability</li>
+                        </ul>
+                    </div>
+                    <div class="compliance-sub-card">
+                        <h3>6. Monitoring & Audit Standards</h3>
+                        <ul>
+                            <li>Periodic Environmental Audits (mandatory under EMCA)</li>
+                            <li>Compliance monitoring against license conditions and EMP</li>
+                            <li>Reporting to NEMA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="compliance-divider"></div>
+
+            <!-- (d) Our Compliance Commitment -->
+            <div class="compliance-row" onclick="toggleAccordion('commitment')">
+                <div class="compliance-row-left">
+                    <i class="fa-solid fa-handshake compliance-row-icon"></i>
+                    <strong>(d) Our Compliance Commitment</strong>
+                </div>
+                <i class="fa-solid fa-chevron-down compliance-chevron" id="chevron-commitment"></i>
+            </div>
+            <div class="compliance-body" id="commitment">
+                <p>We are committed to delivering environmental services that meet legal requirements while upholding high professional and ethical standards.</p>
+                <ul>
+                    <li><strong>Ethical Practice</strong> – Objective, independent assessments in line with professional standards.</li>
+                    <li><strong>Transparency</strong> – Clear documentation and communication of processes and findings.</li>
+                    <li><strong>Stakeholder Engagement</strong> – Inclusive participation of affected communities and stakeholders.</li>
+                    <li><strong>Sustainable Development</strong> – Balancing environmental protection, social well-being, and economic viability.</li>
+                </ul>
+                <p>We aim to support responsible project development while ensuring alignment with applicable regulatory frameworks.</p>
+            </div>
+            <div class="compliance-divider"></div>
+
+            <!-- (e) Public Participation -->
+            <div class="compliance-row" onclick="toggleAccordion('participation')">
+                <div class="compliance-row-left">
+                    <i class="fa-solid fa-people-group compliance-row-icon"></i>
+                    <strong>(e) Public Participation & Stakeholder Engagement</strong>
+                </div>
+                <i class="fa-solid fa-chevron-down compliance-chevron" id="chevron-participation"></i>
+            </div>
+            <div class="compliance-body" id="participation">
+                <p>Required under EMCA and reinforced globally:</p>
+                <ul>
+                    <li>Early stakeholder identification</li>
+                    <li>Inclusive participation (local communities, authorities, NGOs)</li>
+                    <li>Documentation of concerns and responses</li>
+                    <li>Integration into project design</li>
+                </ul>
+            </div>
+            <div class="compliance-divider"></div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links-wrapper">
+            <div class="nav-link"><a href="{% url 'home' %}">Home</a></div>
+            <div class="nav-link"><a href="{% url 'about' %}">About</a></div>
+            <div class="nav-link"><a href="{% url 'services' %}">Services</a></div>
+            <div class="nav-link"><a href="{% url 'regulatory' %}">Regulatory & Compliance</a></div>
+            <div class="nav-link"><a href="{% url 'projects' %}">Projects</a></div>
+            <div class="nav-link"><a href="{% url 'contact' %}">Contact Us</a></div>
+            <div class="nav-link"><a href="{% url 'register' %}" id="auth-link">Sign Up</a></div>
+        </div>
+        <div class="footer-content">
+            &copy; 2026 enviro systems company limited. All Rights Reserved.
+        </div>
+    </div>
+
+    <script src="{% static 'css/compliance-static/compliance.js' %}"></script>
+    <script src="{% static 'css/home-static/common.js' %}"></script>
+</body>
+</html>

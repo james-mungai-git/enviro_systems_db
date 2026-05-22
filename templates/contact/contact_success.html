@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/home-static/common-styles.css' %}">
+    <title>enviro systems company limited | message sent</title>
+    <style>
+        .success-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        .success-icon {
+            font-size: 4rem;
+            color: green;
+            margin-bottom: 1rem;
+        }
+        .success-wrapper h2 {
+            margin-bottom: 0.5rem;
+        }
+        .success-wrapper p {
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        .success-wrapper a {
+            padding: 0.75rem 2rem;
+            background-color: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .success-wrapper a:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <div class="header-logo">
+            enviro systems company limited
+        </div>
+        <div class="header-columns">
+            <div class="links-wrapper">
+                <div class="nav-link"><a href="{% url 'home' %}" title="Go to Homepage">Home</a></div>
+                <div class="nav-link"><a href="{% url 'about' %}" title="Learn about us">About</a></div>
+                <div class="nav-link"><a href="{% url 'services' %}" title="View our services">Services</a></div>
+                <div class="nav-link"><a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a></div>
+                <div class="nav-link dropdown">
+                    <span class="dropdown-trigger">
+                        Projects 
+                        <i class="fa-solid fa-chevron-down" id="dropdown-toggle"></i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="{% url 'projects' %}">All Projects</a>
+                        <a href="{% url 'submit_project' %}">Submit Project Brief</a>
+                        <a href="{% url 'my_projects' %}">My Projects</a>
+                        <a href="{% url 'admin_projects' %}" id="admin-link" style="display:none;">Admin Projects</a>
+                    </div>
+               </div>
+                <div class="nav-link"><a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a></div>
+                <div class="nav-link" id="auth-nav"><a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-wrapper">
+        <div class="success-icon">
+            <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <h2>Message Sent!</h2>
+        <p>Thank you for reaching out. We have received your message and will get back to you shortly.</p>
+        <a href="{% url 'home' %}">Back to Home</a>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links-wrapper">
+            <div class="nav-link">
+                    <a href="{% url 'home' %}" title="Go to Homepage">Home</a>
+                </div>
+
+                <div class="nav-link">
+                    <a href="{% url 'about' %}" title="Learn about us">About</a>
+                </div>
+
+                <div class="nav-link">
+                    <a href="{% url 'services' %}" title="View our services">Services</a>
+                </div>
+
+                <div class="nav-link">
+                    <a href="{% url 'regulatory' %}" title="Regulatory & Compliance info">Regulatory & Compliance</a>
+                </div>
+
+                <div class="nav-link">
+                    <a href="{% url 'projects' %}" title="View our projects">Projects</a>
+                </div>
+
+
+                <div class="nav-link">
+                    <a href="{% url 'contact' %}" title="Get in touch with us">Contact Us</a>
+                </div>
+
+                <div class="nav-link">
+                    <a href="{% url 'register' %}" title="Create an account" id="auth-link">Sign Up</a>
+                </div>
+            
+        </div>
+        <div class="footer-content">
+            &copy; 2026 Enviro Systems Company limited.All Rights Reserved.
+        </div>
+    </div>
+   <script src="{% static 'css/home-static/common.js' %}"></script>
+
+</body>
+</html>
